@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barjeta - Painel do Artista</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd/r0/5N0/k5g2l19Z8nF6X/70Z50M/M1o2b5/8gHjD0yE/2eE2/4gH5Y2g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Cores baseadas na proposta */
+        :root {
+            --bs-primary: #8a2be2; /* Roxo vibrante (Música) */
+            --bs-secondary: #ffc107; /* Amarelo (Destaque/Dinheiro) */
+            --bs-dark-bg: #1c1c1c; /* Fundo escuro */
+            --bs-light-bg: #f8f9fa; /* Fundo claro */
+        }
+
+        .bg-primary-custom {
+            background-color: var(--bs-primary) !important;
+        }
+        .text-primary-custom {
+            color: var(--bs-primary) !important;
+        }
+        .btn-primary-custom {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-primary-custom:hover {
+            background-color: #7b24cc;
+            border-color: #7b24cc;
+            transform: translateY(-2px);
+        }
+        
+        body {
+            background-color: var(--bs-light-bg);
+        }
+        
+        .card-panel {
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card-panel:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Destaque para o valor recebido */
+        .revenue-card {
+            background: linear-gradient(135deg, var(--bs-primary), #6f1ccb);
+            color: white;
+            border: none;
+        }
+
+        /* Estilo para itens da fila */
+        .queue-item {
+            border-left: 5px solid var(--bs-secondary);
+            transition: all 0.2s;
+        }
+        .queue-item.active {
+            border-left-color: #008000; /* Verde para 'tocando agora' */
+            background-color: #e6ffe6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação (Barra lateral simulada para mobile ou barra superior em desktop) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Barjeta Artista <i class="fas fa-drum text-secondary ms-1"></i></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#artistNavbar" aria-controls="artistNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="artistNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-home me-1"></i> Painel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-chart-line me-1"></i> Analytics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-list-alt me-1"></i> Repertório</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-danger btn-sm rounded-pill ms-lg-3" href="login.html"><i class="fas fa-sign-out-alt me-1"></i> Sair</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <h1 class="h3 fw-bold mb-4">Bem-vindo, Banda Rock Total!</h1>
+        <p class="text-muted">Seu painel de gerenciamento de gorjetas, pedidos e performance.</p>
+
+        <!-- Linha de Destaques/Métricas -->
+        <div class="row g-4 mb-4">
+            <!-- Métrica 1: Receita no Show Atual -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel revenue-card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-0 fw-bold">Receita (Show Atual)</p>
+                            <h2 class="display-6 fw-bolder" id="currentRevenue">R$ 385,00</h2>
+                        </div>
+                        <i class="fas fa-money-bill-wave fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 2: Gorjetas na Última Hora -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-0 fw-bold">Gorjetas (Última Hora)</p>
+                            <h3 class="fw-bolder text-dark">R$ 70,00</h3>
+                        </div>
+                        <i class="fas fa-gift fs-1 text-primary-custom opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 3: Pedidos na Fila -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-0 fw-bold">Pedidos na Fila</p>
+                            <h3 class="fw-bolder text-dark" id="queueCount">3</h3>
+                        </div>
+                        <i class="fas fa-list-ol fs-1 text-primary-custom opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 4: QR Code e Link de Compartilhamento -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex flex-column justify-content-center h-100">
+                        <p class="text-muted mb-2 fw-bold"><i class="fas fa-qrcode me-1"></i> QR Code do Show</p>
+                        <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="copyLink()">
+                            <i class="fas fa-share-alt me-1"></i> Copiar Link do Perfil
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha de Ferramentas: Fila de Pedidos e Feed de Transações -->
+        <div class="row g-4">
+            
+            <!-- COLUNA 1: Fila de Pedidos (Organizar Repertório) -->
+            <div class="col-lg-6">
+                <div class="card card-panel p-4 h-100">
+                    <h4 class="fw-bold mb-4 text-primary-custom"><i class="fas fa-music me-2"></i> Fila de Pedidos & Gorjetas</h4>
+                    
+                    <ul class="list-group list-group-flush" id="musicQueue">
+                        <!-- Item Ativo -->
+                        <li class="list-group-item queue-item active d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-success">TOCANDO AGORA: "Back in Black"</strong>
+                                <small class="text-muted d-block">AC/DC - Pedido de Carlos</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">R$ 15,00</span>
+                        </li>
+                        <!-- Próximo Item -->
+                        <li class="list-group-item queue-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-dark">PRÓXIMO: "Poeira em Alto Mar"</strong>
+                                <small class="text-muted d-block">Pato Fu - Gorjeta de Ana</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-secondary rounded-pill me-2">R$ 10,00</span>
+                                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="markAsPlayed(this)"><i class="fas fa-check"></i> Tocar</button>
+                            </div>
+                        </li>
+                        <!-- Outro Item -->
+                        <li class="list-group-item queue-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-dark">"Imagine"</strong>
+                                <small class="text-muted d-block">John Lennon - Pedido de Rafael</small>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="badge bg-primary-custom rounded-pill me-2">R$ 15,00</span>
+                                <button class="btn btn-sm btn-outline-success rounded-pill" onclick="markAsPlayed(this)"><i class="fas fa-check"></i> Tocar</button>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <button class="btn btn-outline-primary-custom rounded-pill mt-4" data-bs-toggle="modal" data-bs-target="#addSongModal">
+                        <i class="fas fa-plus me-1"></i> Adicionar Manualmente
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLUNA 2: Feed de Transações (Gorjetas em Tempo Real) -->
+            <div class="col-lg-6">
+                <div class="card card-panel p-4 h-100">
+                    <h4 class="fw-bold mb-4 text-primary-custom"><i class="fas fa-exchange-alt me-2"></i> Transações em Tempo Real</h4>
+                    
+                    <ul class="list-group list-group-flush" id="transactionFeed">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-success"><i class="fas fa-arrow-down me-1"></i> R$ 20,00</strong>
+                                <small class="text-muted d-block">Gorjeta de **Pedro**. (2 min atrás)</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="sendThankYou('Pedro')"><i class="fas fa-heart"></i> Agradecer</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-success"><i class="fas fa-arrow-down me-1"></i> R$ 15,00</strong>
+                                <small class="text-muted d-block">Pagamento de pedido: "Sweet Child o' Mine". (5 min atrás)</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="sendThankYou('Usuário')"><i class="fas fa-heart"></i> Agradecer</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong class="text-success"><i class="fas fa-arrow-down me-1"></i> R$ 10,00</strong>
+                                <small class="text-muted d-block">Gorjeta de **Ana**. (10 min atrás)</small>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="sendThankYou('Ana')"><i class="fas fa-heart"></i> Agradecer</button>
+                        </li>
+                    </ul>
+                    <small class="text-center text-muted mt-3">Recebimentos diretos na sua chave PIX configurada.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Música Manualmente -->
+    <div class="modal fade" id="addSongModal" tabindex="-1" aria-labelledby="addSongModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content rounded-xl">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title" id="addSongModalLabel">Adicionar Música à Fila</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formAddSong">
+                        <div class="mb-3">
+                            <label for="manualMusica" class="form-label fw-bold">Nome da Música / Artista</label>
+                            <input type="text" class="form-control rounded-pill" id="manualMusica" required placeholder="Ex: Come Together - The Beatles">
+                        </div>
+                        <div class="mb-3">
+                            <label for="manualOrigem" class="form-label fw-bold">Origem (Opcional)</label>
+                            <input type="text" class="form-control rounded-pill" id="manualOrigem" placeholder="Ex: Barman, Pedido da Mesa 5">
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary-custom rounded-pill">Adicionar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-muted mt-5">
+        <p>Plataforma Artista (D03) | Barjeta</p>
+    </footer>
+
+    <!-- Script JS do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        // Simulação de ações em tempo real
+        function markAsPlayed(button) {
+            const listItem = button.closest('.list-group-item');
+            
+            // Remove o item ativo atual e define o novo
+            document.querySelectorAll('.queue-item.active').forEach(item => {
+                item.classList.remove('active');
+                item.querySelector('strong').classList.remove('text-success');
+            });
+            
+            listItem.classList.add('active');
+            listItem.querySelector('strong').classList.add('text-success');
+            listItem.querySelector('strong').innerHTML = 'TOCANDO AGORA: ' + listItem.querySelector('strong').textContent.replace('PRÓXIMO: ', '');
+            button.remove();
+
+            alertMessage('Música marcada como "Tocando Agora".', 'info');
+        }
+
+        function sendThankYou(name) {
+            alertMessage(`Agradecimento enviado para ${name}! (Simulado)`, 'success');
+        }
+
+        function copyLink() {
+            // Usa o método antigo para compatibilidade em iframes
+            const link = 'https://barjeta.com.br/artista/rocktotal';
+            const el = document.createElement('textarea');
+            el.value = link;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            alertMessage('Link do perfil copiado! Compartilhe com o público.', 'primary');
+        }
+
+        document.getElementById('formAddSong').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const musica = document.getElementById('manualMusica').value;
+            const origem = document.getElementById('manualOrigem').value || 'Manual';
+            
+            const queueList = document.getElementById('musicQueue');
+            const newListItem = document.createElement('li');
+            newListItem.className = 'list-group-item queue-item d-flex justify-content-between align-items-center';
+            newListItem.innerHTML = `
+                <div>
+                    <strong class="text-dark">${musica}</strong>
+                    <small class="text-muted d-block">${origem}</small>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="badge bg-secondary rounded-pill me-2">R$ 0,00</span>
+                    <button class="btn btn-sm btn-outline-success rounded-pill" onclick="markAsPlayed(this)"><i class="fas fa-check"></i> Tocar</button>
+                </div>
+            `;
+            queueList.appendChild(newListItem);
+            
+            const modalElement = document.getElementById('addSongModal');
+            const modal = bootstrap.Modal.getInstance(modalElement);
+            if (modal) {
+                modal.hide();
+            }
+            document.getElementById('formAddSong').reset();
+            alertMessage(`Música "${musica}" adicionada à fila!`, 'info');
+            updateQueueCount();
+        });
+
+        function updateQueueCount() {
+             // Conta todos os itens que não estão como "tocando agora"
+             const count = document.querySelectorAll('#musicQueue .queue-item:not(.active)').length;
+             document.getElementById('queueCount').textContent = count;
+        }
+
+        // Função customizada de alerta (substituindo alert() do navegador)
+        function alertMessage(message, type) {
+            const container = document.querySelector('.container-fluid');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show fixed-top mt-3 mx-auto w-75 rounded-pill text-center`;
+            alertDiv.setAttribute('role', 'alert');
+            alertDiv.style.zIndex = 1050; // Para aparecer acima do modal, se necessário
+            alertDiv.innerHTML = `
+                <strong>Atenção!</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            container.prepend(alertDiv);
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+        
+        // Inicializa a contagem da fila ao carregar
+        window.onload = updateQueueCount;
+
+    </script>
+</body>
+</html>

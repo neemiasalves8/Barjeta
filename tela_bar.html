@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barjeta - Painel do Bar Parceiro</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd/r0/5N0/k5g2l19Z8nF6X/70Z50M/M1o2b5/8gHjD0yE/2eE2/4gH5Y2g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Cores baseadas na proposta */
+        :root {
+            --bs-primary: #8a2be2; /* Roxo vibrante */
+            --bs-secondary: #ffc107; /* Amarelo (Destaque) */
+            --bs-dark-bg: #1c1c1c; /* Fundo escuro */
+            --bs-light-bg: #f8f9fa; /* Fundo claro */
+            --bs-bar-color: #0d6efd; /* Azul para Bar/Negócios */
+        }
+
+        .bg-primary-custom {
+            background-color: var(--bs-bar-color) !important;
+        }
+        .text-primary-custom {
+            color: var(--bs-bar-color) !important;
+        }
+        .btn-primary-custom {
+            background-color: var(--bs-bar-color);
+            border-color: var(--bs-bar-color);
+            transition: transform 0.2s ease-in-out;
+        }
+        .btn-primary-custom:hover {
+            background-color: #0a58ca;
+            border-color: #0a58ca;
+            transform: translateY(-2px);
+        }
+        
+        body {
+            background-color: var(--bs-light-bg);
+        }
+        
+        .card-panel {
+            border-radius: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .card-panel:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Destaque para as métricas de Engajamento/Negócio */
+        .engagement-card {
+            background: linear-gradient(135deg, var(--bs-bar-color), #004d99);
+            color: white;
+            border: none;
+        }
+
+        .performance-list .list-group-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação (Barra superior) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Barjeta Bar Parceiro <i class="fas fa-beer text-secondary ms-1"></i></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#barNavbar" aria-controls="barNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="barNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-chart-bar me-1"></i> Painel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-music me-1"></i> Artistas Contratados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-qrcode me-1"></i> Materiais</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-danger btn-sm rounded-pill ms-lg-3" href="login.html"><i class="fas fa-sign-out-alt me-1"></i> Sair</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <h1 class="h3 fw-bold mb-4">Painel de Gestão: Pub do Rock</h1>
+        <p class="text-muted">Utilize os dados de engajamento para otimizar sua programação de shows e a experiência do cliente.</p>
+
+        <!-- Linha de Destaques/Métricas -->
+        <div class="row g-4 mb-4">
+            <!-- Métrica 1: Engajamento Geral (Base para Atrair Público) -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel engagement-card p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-0 fw-bold">Engajamento (Últimos 30 dias)</p>
+                            <h2 class="display-6 fw-bolder" id="totalEngagement">1.450 Interações</h2>
+                        </div>
+                        <i class="fas fa-hand-pointer fs-1 opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 2: Faturamento Total de Gorjetas (Indica Movimento) -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-0 fw-bold">Gorjeta Total Gerada (Mês)</p>
+                            <h3 class="fw-bolder text-dark">R$ 5.120,00</h3>
+                        </div>
+                        <i class="fas fa-gift fs-1 text-primary-custom opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 3: Clientes Recorrentes (Fidelização) -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-0 fw-bold">Clientes Recorrentes</p>
+                            <h3 class="fw-bolder text-dark">420</h3>
+                        </div>
+                        <i class="fas fa-redo-alt fs-1 text-primary-custom opacity-75"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métrica 4: Taxa de Adoção de QR Code -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card card-panel h-100 bg-white p-3">
+                    <div class="d-flex flex-column justify-content-center h-100">
+                        <p class="text-muted mb-2 fw-bold"><i class="fas fa-bullhorn me-1"></i> Adoção de QR Code</p>
+                        <h3 class="fw-bolder text-dark">75%</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha de Ferramentas: Performance e Materiais -->
+        <div class="row g-4">
+            
+            <!-- COLUNA 1: Performance dos Artistas (Base para Escolher Artistas) -->
+            <div class="col-lg-6">
+                <div class="card card-panel p-4 h-100">
+                    <h4 class="fw-bold mb-4 text-primary-custom"><i class="fas fa-chart-pie me-2"></i> Artistas Mais Atrativos (30 Dias)</h4>
+                    <p class="text-muted">Relatório essencial para escolher artistas e melhorar a programação.</p>
+                    
+                    <ul class="list-group list-group-flush performance-list">
+                        <li class="list-group-item">
+                            <i class="fas fa-crown text-secondary me-2"></i> <strong>1º Banda Rock Total</strong>
+                            <span class="badge bg-success rounded-pill">R$ 1.850 Gorjeta</span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-medal me-2"></i> 2º Acústico MPB
+                            <span class="badge bg-primary-custom rounded-pill">R$ 1.200 Gorjeta</span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="fas fa-star me-2"></i> 3º DJ Breno
+                            <span class="badge bg-primary-custom rounded-pill">R$ 950 Gorjeta</span>
+                        </li>
+                        <li class="list-group-item text-center">
+                            <small class="text-muted">Clique para ver o relatório completo</small>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-outline-secondary rounded-pill mt-4">
+                        <i class="fas fa-users-cog me-1"></i> Gerenciar Contratos
+                    </button>
+                </div>
+            </div>
+
+            <!-- COLUNA 2: Gestão de QR Codes e Materiais (Receber Material de Divulgação) -->
+            <div class="col-lg-6">
+                <div class="card card-panel p-4 h-100">
+                    <h4 class="fw-bold mb-4 text-primary-custom"><i class="fas fa-qrcode me-2"></i> Gestão de Materiais de Divulgação</h4>
+                    <p class="text-muted">Baixe QR Codes personalizados e materiais para atrair o público.</p>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            QR Code Principal (Bar)
+                            <button class="btn btn-sm btn-outline-primary-custom rounded-pill" onclick="download('QR Code Principal')"><i class="fas fa-download me-1"></i> Baixar</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Cardápio Digital (Link)
+                            <button class="btn btn-sm btn-outline-primary-custom rounded-pill" onclick="download('Cardápio Digital')"><i class="fas fa-link me-1"></i> Copiar Link</button>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Material para Telão (Slide)
+                            <button class="btn btn-sm btn-outline-primary-custom rounded-pill" onclick="download('Material Telão')"><i class="fas fa-download me-1"></i> Baixar</button>
+                        </li>
+                    </ul>
+
+                    <button class="btn btn-primary-custom rounded-pill mt-4">
+                        <i class="fas fa-print me-1"></i> Imprimir Novo Material
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 text-muted mt-5">
+        <p>Plataforma Bar Parceiro (D02) | Barjeta</p>
+    </footer>
+
+    <!-- Script JS do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        // Função customizada de alerta (substituindo alert() do navegador)
+        function alertMessage(message, type) {
+            const container = document.querySelector('.container-fluid');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show fixed-top mt-3 mx-auto w-75 rounded-pill text-center`;
+            alertDiv.setAttribute('role', 'alert');
+            alertDiv.style.zIndex = 1050; 
+            alertDiv.innerHTML = `
+                <strong>Sucesso!</strong> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            container.prepend(alertDiv);
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        function download(materialName) {
+            if (materialName.includes('QR Code') || materialName.includes('Telão')) {
+                alertMessage(`Download do "${materialName}" iniciado.`, 'success');
+            } else {
+                // Simula copiar link
+                alertMessage(`Link do "${materialName}" copiado para a área de transferência.`, 'success');
+            }
+        }
+    </script>
+</body>
+</html>
